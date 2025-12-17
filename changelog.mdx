@@ -1,0 +1,156 @@
+---
+title: Changelog
+description: Track updates, new features, and improvements to Carlos Nava Documentation over time.
+---
+
+## Overview
+
+Stay informed about all changes to Carlos Nava Documentation. You review this changelog to discover new features, improvements, and bug fixes that enhance your documentation experience. Each release delivers better tools for creating rich, interactive MDX pages.
+
+<Callout kind="info">
+  Enable GitHub notifications on the repository to receive instant alerts for new releases.
+</Callout>
+
+## Recent Releases
+
+Review the latest updates below. You find detailed release notes, migration guides, and code examples for each version.
+
+<Update label="2024-11-15" description="v1.3.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added `<Video>` and `<Iframe>` components for embedding media directly in your docs.
+- Introduced `<Columns>` layout with support for up to 5 equal-width grids.
+
+## Improvements
+
+- Enhanced `<Steps>` component with `titleType` prop for flexible heading levels (`p`, `h2`, `h3`).
+- Optimized Mermaid diagram rendering for faster page loads.
+
+## Bug Fixes
+
+- Fixed parsing errors in nested code blocks using 4 backticks.
+- Resolved attribute quoting issues in JSX components.
+</Update>
+
+<Update label="2024-10-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- New `<ParamField>` and `<ResponseField>` components for API parameter documentation.
+- Support for `tags` arrays in `<Update>` components with predefined options like `feature` and `bugfix`.
+
+## Bug Fixes
+
+- Corrected self-closing tag handling for container components like `<Tabs>`.
+- Patched special character escaping for `{`, `}`, `<`, and `>` in prose text.
+
+## Migration Guide
+
+Update your existing pages:
+
+<CodeGroup tabs="Before,After">
+```jsx
+// Before (incorrect)
+<Card title='Single quotes' />
+
+// After (correct)
+<Card title="Double quotes" />
+```
+```jsx
+// Before (error-prone)
+Use {API_KEY} here.
+
+// After (escaped)
+Use `API_KEY` here.
+```
+</CodeGroup>
+</Update>
+
+<Update label="2024-09-15" description="v1.1.0" tags={["breaking", "feature"]}>
+## Breaking Changes
+
+- Removed deprecated `<Mermaid>` JSX component. Migrate to standard `mermaid` code blocks.
+- Changed default line numbering in `<CodeGroup>` to `{false}`.
+
+## New Features
+
+- Added `<Request>` and `<Response>` components for API examples with tabbed views.
+- Introduced `<ExpandableGroup>` for nested collapsible sections.
+
+## Quick Migration
+
+```bash
+npm update carlos-nava-docs@latest
+```
+
+Replace old Mermaid syntax:
+
+````jsx
+// ❌ Deprecated
+<Mermaid>
+graph TD; A --> B;
+</Mermaid>
+
+// ✅ New standard
+```mermaid
+graph TD;
+    A[Client] --> B[Server];
+```
+````
+</Update>
+
+## Stay Updated
+
+Follow these steps to keep your documentation current.
+
+<Steps>
+  <Step title="Check Releases" icon="git-branch">
+    Visit the [GitHub Releases page](https://github.com/carlosnava/docs/releases) weekly.
+  </Step>
+  <Step title="Update Package" icon="package">
+    Run `npm update carlos-nava-docs` in your project root.
+  </Step>
+  <Step title="Test Changes" icon="play-circle">
+    Preview your site locally with `npm run dev` and scan for deprecations.
+  </Step>
+</Steps>
+
+## Quick Navigation
+
+<Columns cols={3}>
+  <Card title="API Docs" icon="code" href="/docs/api-reference">
+    Explore `<Request>` and `<Response>` usage.
+  </Card>
+  <Card title="Components" icon="puzzle" href="/docs/components">
+    Full list of available MDX components.
+  </Card>
+  <Card title="Migration Guide" icon="arrow-right" href="/docs/migration">
+    Step-by-step upgrades from v1.0.
+  </Card>
+</Columns>
+
+## Change Categories
+
+View summaries by type.
+
+<Tabs>
+  <Tab title="Features" icon="star">
+    - Media embeds (`<Video>`, `<Iframe>`)
+    - API fields (`<ParamField>`)
+    - Layout grids (`<Columns cols={3}>`)
+  </Tab>
+  <Tab title="Bug Fixes" icon="bug">
+    - JSX parsing for special characters
+    - Nested code block rendering
+    - Attribute validation
+  </Tab>
+  <Tab title="Breaking Changes" icon="alert-triangle">
+    - Mermaid code block migration
+    - Default props updates
+  </Tab>
+</Tabs>
+
+<ExpandableGroup>
+  <Expandable title="How to Contribute Updates" default-open="false">
+    Submit pull requests with new `<Update>` entries following the format above. Include realistic examples and test parsing.
+  </Expandable>
+</ExpandableGroup>

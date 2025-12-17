@@ -1,0 +1,119 @@
+---
+title: Organizing and Managing Documentation
+description: Step-by-step instructions on how to structure, edit, and maintain your project documentation.
+---
+
+## Overview
+
+Organize your carlos nava Documentation space efficiently to keep content accessible and up-to-date. Follow these guidelines to create pages, structure hierarchies, and use version control. This approach ensures your project documentation scales with your needs.
+
+<Callout kind="tip">
+  Start with a clear folder structure like `docs/guides/`, `docs/api/`, and `docs/reference/` to categorize content logically.
+</Callout>
+
+## Creating and Editing Pages
+
+Build new documentation pages directly in your repository. Use MDX for rich formatting with components like `<Steps>` and `<Tabs>`.
+
+<Steps>
+  <Step title="Create a New File" icon="file-plus">
+    Navigate to your `docs/` directory. Add a new file like `guide.mdx`.
+  </Step>
+  <Step title="Add Frontmatter" icon="tags">
+    Include YAML frontmatter at the top:
+
+    ```yaml
+    ---
+    title: Your Page Title
+    description: Brief page summary
+    ---
+    ```
+  </Step>
+  <Step title="Write Content" icon="edit-3">
+    Start with `## Overview` and use H2 headings. Add components for interactivity.
+  </Step>
+  <Step title="Preview and Commit" icon="git-commit">
+    Preview locally with `npm run dev`, then commit changes.
+  </Step>
+</Steps>
+
+## Organizing Content Hierarchy
+
+Structure your documentation into logical sections. Use folders for grouping and frontmatter for navigation.
+
+<Columns cols={2}>
+  <Card title="Folder-Based Hierarchy" icon="folder" href="#">
+    Group pages by topic:
+
+    - `docs/intro.mdx`
+    - `docs/guides/advanced.mdx`
+    - `docs/api/endpoints.mdx`
+  </Card>
+  <Card title="Sidebar Navigation" icon="layout" href="#">
+    Configure `_meta.json` for automatic sidebar generation from folder structure.
+  </Card>
+</Columns>
+
+Visualize a typical hierarchy:
+
+```mermaid
+graph TD
+    A[docs/] --> B[intro.mdx]
+    A --> C[guides/]
+    C --> D[quickstart.mdx]
+    C --> E[advanced.mdx]
+    A --> F[api/]
+    F --> G[endpoints.mdx]
+```
+
+<Expandable title="Advanced Hierarchy Tips" default-open="false">
+  Use index pages like `guides/index.mdx` as landing pages. Link between pages with `[Link](/docs/path)`.
+</Expandable>
+
+## Version Control Basics
+
+Integrate Git for tracking changes. Commit frequently with descriptive messages.
+
+<Tabs>
+  <Tab title="Initialize Repository" icon="git-branch">
+    ```bash
+    git init
+    git add .
+    git commit -m "Initial documentation commit"
+    ```
+  </Tab>
+  <Tab title="Branch for Features" icon="git-pull-request">
+    ```bash
+    git checkout -b feature/new-guide
+    # Make changes
+    git add docs/guide.mdx
+    git commit -m "Add organizing guide with Steps component"
+    git push origin feature/new-guide
+    ```
+  </Tab>
+  <Tab title="Merge Changes" icon="git-merge">
+    ```bash
+    git checkout main
+    git merge feature/new-guide
+    git push origin main
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="CLI,VS Code">
+  ```bash
+  git status
+  git diff docs/guide.mdx
+  ```
+  ```bash
+  # In VS Code terminal
+  git status
+  git difftool docs/guide.mdx
+  ```
+</CodeGroup>
+
+<Callout kind="alert">
+  Always pull latest changes before editing: `git pull origin main`.
+</Callout>
+
+Maintain consistency by reviewing changes in pull requests. This workflow keeps your carlos nava Documentation collaborative and error-free.

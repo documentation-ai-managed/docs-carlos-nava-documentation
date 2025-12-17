@@ -1,0 +1,112 @@
+---
+title: Getting Started with Carlos Nava Documentation
+description: Quickly set up your documentation space and start managing your projects with minimal steps.
+---
+
+## Overview
+
+Get started with Carlos Nava Documentation in minutes. This guide walks you through account creation, initial setup, and uploading your first document. Organize your project docs efficiently from the start.
+
+<Callout kind="tip">
+  Use your brand color `#3B82F6` in custom themes for a personalized look.
+</Callout>
+
+## Quickstart Steps
+
+Follow these steps to set up your documentation space.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit the Carlos Nava Documentation site and sign up with your email.
+
+    ```bash
+    # Optional: Use CLI for account creation
+    npx @carlos-nava/docs-cli signup --email your-email@example.com
+    ```
+
+    Verify your email to activate the account.
+  </Step>
+
+  <Step title="Initial Setup" icon="settings">
+    Create your first documentation space.
+
+    <CodeGroup tabs="Web CLI,CLI">
+      ```javascript
+      // Web UI: Dashboard > New Space > Enter "My Project"
+      const spaceConfig = {
+        name: "My Project",
+        description: "Project documentation hub"
+      };
+      ```
+      ```bash
+      npx @carlos-nava/docs-cli space create "My Project" --desc "Project documentation hub"
+      ```
+    </CodeGroup>
+
+    Set your brand color to `#3B82F6` in space settings.
+  </Step>
+
+  <Step title="Upload First Document" icon="upload">
+    Add a markdown file to your space.
+
+    <Tabs>
+      <Tab title="Web UI" icon="globe">
+        Drag and drop `README.md` into the editor or use the upload button.
+      </Tab>
+      <Tab title="CLI" icon="terminal">
+        ```bash
+        npx @carlos-nava/docs-cli upload "My Project" ./docs/quickstart.mdx
+        ```
+      </Tab>
+      <Tab title="API" icon="api">
+        ```bash
+        curl -X POST https://api.carlos-nava-docs.com/v1/spaces/My%20Project/docs \
+          -H "Authorization: Bearer YOUR_API_TOKEN" \
+          -F "file=@./quickstart.mdx"
+        ```
+      </Tab>
+    </Tabs>
+
+    Preview and publish your document.
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore these features after setup.
+
+<Columns cols={3}>
+  <Card title="Customize Theme" icon="palette" href="/docs/themes">
+    Apply your brand color `#3B82F6` and custom logos.
+  </Card>
+
+  <Card title="Invite Team" icon="users" href="/docs/collaboration">
+    Add collaborators with role-based access.
+  </Card>
+
+  <Card title="Version Control" icon="git-branch" href="/docs/versions">
+    Enable Git integration for change tracking.
+  </Card>
+</Columns>
+
+## Advanced Configuration
+
+<Expandable title="Environment Variables" default-open="false">
+
+Configure your CLI with these variables:
+
+```bash
+export CARLOS_NAVA_API_TOKEN=your-token-here
+export CARLOS_NAVA_SPACE_ID=my-project-space-id
+```
+
+</Expandable>
+
+```mermaid
+graph LR
+    A[Create Account] --> B[Setup Space]
+    B --> C[Upload Doc]
+    C --> D[Customize & Share]
+```
+
+Your documentation space is now ready. Manage projects with structured docs and collaborate seamlessly.

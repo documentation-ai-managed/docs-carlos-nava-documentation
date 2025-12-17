@@ -1,0 +1,118 @@
+---
+title: Core Concepts in Carlos Nava Documentation
+description: Understand the fundamental features and principles that power effective documentation management.
+---
+
+## Overview
+
+Carlos Nava Documentation provides a robust platform for organizing your project knowledge. You manage content through dedicated spaces, collaborate seamlessly with teams, and customize layouts to fit your needs. These core concepts form the foundation for effective documentation workflows.
+
+<Columns cols={3}>
+  <Card title="Documentation Spaces" icon="book-open" href="/docs/spaces">
+    Organize content into isolated environments for different projects.
+  </Card>
+  <Card title="Collaboration Tools" icon="users" href="/docs/collaboration">
+    Enable real-time editing and version control for teams.
+  </Card>
+  <Card title="Customization Options" icon="settings" href="/docs/customization">
+    Tailor themes, components, and integrations to your brand.
+  </Card>
+</Columns>
+
+## Documentation Spaces
+
+Documentation spaces act as containers for your MDX pages, ensuring clean separation between projects. Create a space to group related docs, set permissions, and track changes independently.
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Navigate to the Spaces dashboard and select "New Space". Enter a name like "API Reference" and choose visibility settings.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Upload or create MDX files within the space. Use the editor to structure content with components.
+  </Step>
+  <Step title="Configure Permissions" icon="shield">
+    Assign roles such as Editor or Viewer to team members via the space settings.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Start with one space per major project to maintain focus and scalability.
+</Callout>
+
+## Collaboration Tools
+
+Leverage built-in tools for team workflows. You invite contributors, review changes, and merge updates efficiently.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously. Changes appear instantly, with presence indicators showing who is active.
+
+    ```javascript
+    // Example: Embed collaborative editor
+    import { CollaborativeEditor } from '@carlos-nava/docs-sdk';
+
+    <CollaborativeEditor
+      spaceId="proj-123"
+      pageId="concepts"
+      apiKey="YOUR_API_KEY"
+    />
+    ```
+  </Tab>
+  <Tab title="Version History" icon="git-branch">
+    Track every change with diffs and rollback options.
+
+    | Feature | Description |
+    |---------|-------------|
+    | Diff View | Side-by-side comparison of versions |
+    | Rollback | Restore to any previous commit |
+    | Blame | See who authored each line |
+  </Tab>
+  <Tab title="Comments & Reviews" icon="message-circle">
+    Add inline comments and resolve threads during reviews.
+  </Tab>
+</Tabs>
+
+## Customization Options
+
+Adapt the platform to your brand using themes and components. Define custom styles and extend functionality via code.
+
+<CodeGroup tabs="CSS,JavaScript">
+  ```css
+  /* Custom theme in space settings */
+  :root {
+    --brand-color: #3B82F6;
+    --header-bg: linear-gradient(135deg, #3B82F6, #1D4ED8);
+  }
+
+  .docs-header {
+    background: var(--header-bg);
+    color: white;
+  }
+  ```
+  ```javascript
+  // Embed custom component
+  const CustomNav = () => (
+    <nav style={{ backgroundColor: '#3B82F6' }}>
+      <a href="/docs">Home</a>
+      <a href="/api">API</a>
+    </nav>
+  );
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Custom Integrations" default-open="false">
+
+Integrate with external services like GitHub or Slack.
+
+```javascript
+// Webhook for deployments
+fetch('https://api.carlos-nava.com/webhooks/deploy', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ spaceId: 'proj-123', branch: 'main' })
+});
+```
+
+</Expandable>
+
+These concepts empower you to build scalable, collaborative documentation. Explore each area to unlock the full potential of Carlos Nava Documentation.

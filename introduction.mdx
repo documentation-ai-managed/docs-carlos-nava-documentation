@@ -1,0 +1,110 @@
+---
+title: Welcome to Carlos Nava Documentation
+description: An overview of Carlos Nava Documentation, your default space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Carlos Nava Documentation provides a centralized platform where you organize, manage, and collaborate on all your project documentation. You create structured spaces for technical guides, API references, and user manuals without the hassle of scattered files or complex setups. This default documentation space scales with your projects, offering search, versioning, and easy sharing.
+
+<Callout kind="info">
+  Start by creating your first document to experience the intuitive editor and real-time previews.
+</Callout>
+
+## Key Benefits
+
+You gain several advantages from using Carlos Nava Documentation:
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="folder" href="/docs/organization">
+    Keep all docs in one searchable space. Use tags and hierarchies for quick navigation.
+  </Card>
+  <Card title="Collaboration Ready" icon="users" href="/docs/collaboration">
+    Invite team members, track changes, and merge contributions seamlessly.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versioning">
+    Maintain history with branching and rollback features for safe updates.
+  </Card>
+</Columns>
+
+These features help you maintain up-to-date documentation that evolves with your codebase.
+
+## Getting Oriented
+
+Follow these steps to get started quickly.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://app.carlosnava.com` with your email. Verify your account to unlock the dashboard.
+  </Step>
+  <Step title="Set Up Space" icon="settings">
+    Create a new documentation space. Name it after your project, like `MyApp Docs`.
+  </Step>
+  <Step title="Add First Document" icon="file-plus">
+    Click "New Page" and use the MDX editor to write content. Preview changes live.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Deploy your site and share the live URL with your team.
+  </Step>
+</Steps>
+
+## Platform-Specific Setup
+
+Customize your workflow based on your environment.
+
+<Tabs>
+  <Tab title="npm Projects" icon="package">
+    Integrate documentation into your package.json for automated builds.
+
+    <CodeGroup tabs="package.json,bash">
+      ```json
+      {
+        "scripts": {
+          "docs:build": "npx @carlosnava/docs build",
+          "docs:dev": "npx @carlosnava/docs dev"
+        }
+      }
+      ```
+
+      ```bash
+      npm run docs:dev
+      # Serves docs at http://localhost:3000
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Python Projects" icon="code">
+    Use pip to install the CLI and generate docs.
+
+    <CodeGroup tabs="requirements.txt,bash">
+      ```txt
+      carlos-nava-docs==1.0.0
+      ```
+
+      ```bash
+      pip install -r requirements.txt
+      carlos-nava-docs init
+      carlos-nava-docs serve
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Advanced Features
+
+<ExpandableGroup>
+  <Expandable title="Custom Domains" default-open="false">
+    Connect your own domain like `docs.yourproject.com`. Update DNS records to point to Carlos Nava's CDN for global performance.
+  </Expandable>
+  <Expandable title="API Integration">
+    Embed dynamic content using the REST API. Fetch data with:
+
+    ```javascript
+    const response = await fetch('https://api.carlosnava.com/v1/spaces/{SPACE_ID}/pages', {
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+    });
+    const pages = await response.json();
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+Explore the sidebar for more guides. You now have everything to build efficient documentation.
